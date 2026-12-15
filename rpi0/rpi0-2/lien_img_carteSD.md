@@ -1,0 +1,1 @@
+https://dist.8086.net/clusterctrl/bookworm/2025-11-24/2025-11-24-2-bookworm-ClusterCTRL-armhf-lite-p2.img.xz
