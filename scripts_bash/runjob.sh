@@ -24,14 +24,14 @@ SRC="$1"; shift
 JVM_OPTS="-Xmx256m -Xms32m -Xss512k -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 JOBDIR=$(mktemp -d /shared/jobs/"$USER"-XXXXXX)
 if [ -d "$SRC" ]; then
-  # --- Projet multi-fichiers avec packages ---
+  # Ensemble de fichiers contenu dans un dossier
   MAIN="$1"
   [ -n "$MAIN" ] || { echo "Précisez la classe principale (ex : monapp.Main)" >&2; usage; }
   shift
 
   case $MAIN in 
     *.py)
-      # --- Projet Python multi-fichiers ---
+      # Si les fichiers sont en Python
       cp -r "$SRC" "$JOBDIR/projet"
       [ -f "$JOBDIR/projet/$MAIN" ] || { echo "Fichier principal introuvable : $SRC/$MAIN" >&2; exit 1; }
       srun "${OPTS[@]}" python3 -u "$JOBDIR/projet/$MAIN" "$@" ;;
@@ -56,6 +56,6 @@ else
     *.py)
       srun "${OPTS[@]}" python3 -u "$JOBDIR/$NAME" "$@" ;;
     *)
-      echo "Extension non supportée (.java ou .jar)" >&2; exit 1 ;;
+      echo "Extension non supportée (.java, .jar ou .py)" >&2; exit 1 ;;
   esac
 fi
